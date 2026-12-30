@@ -20,14 +20,14 @@ function initMobileNav() {
   toggle.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('nav--open');
     toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Đóng menu' : 'Mở menu');
+    toggle.setAttribute('aria-label', window.translate(isOpen ? 'Đóng menu' : 'Mở menu'));
   });
 
   nav.querySelectorAll('.nav__link').forEach((link) => {
     link.addEventListener('click', () => {
       nav.classList.remove('nav--open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Mở menu');
+      toggle.setAttribute('aria-label', window.translate('Mở menu'));
     });
   });
 }
@@ -77,7 +77,7 @@ function initTicketCounter() {
     const duration = 2200;
     const startTime = performance.now();
 
-    const formatNumber = (value) => value.toLocaleString('vi-VN');
+    const formatNumber = (value) => value.toLocaleString(document.documentElement.lang === 'en' ? 'en-US' : 'vi-VN');
 
     const animate = (currentTime) => {
       const progress = Math.min((currentTime - startTime) / duration, 1);
@@ -89,7 +89,11 @@ function initTicketCounter() {
       if (progress < 1) {
         requestAnimationFrame(animate);
       } else {
-        counter.textContent = `${formatNumber(target)}${suffix}`;
+        const showTotal = () => {
+          counter.textContent = `${formatNumber(target)}${suffix}`;
+        };
+        showTotal();
+        document.addEventListener('langchange', showTotal);
       }
     };
 
